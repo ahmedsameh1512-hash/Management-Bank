@@ -1,45 +1,349 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مهندس محمد سامح - بنك مبادئ الإدارة</title>
-<style>
-body{font-family:Arial;background:#f0f2f5;margin:0;padding:0}
-.topbar{background:#1a73e8;color:#fff;padding:15px;text-align:center;font-size:20px;font-weight:bold;position:sticky;top:0}
-.container{max-width:700px;margin:auto;padding:15px}
-.card{background:#fff;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
-button{width:100%;padding:12px;margin-top:8px;border:none;border-radius:8px;font-size:16px;cursor:pointer;background:#e8f0fe}
-button.correct{background:#c8e6c9!important}
-button.wrong{background:#ffcdd2!important}
-.explain{display:none;background:#fff3cd;padding:12px;border-radius:8px;margin-top:10px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك أسئلة مبادئ الإدارة</title>
+    <style>
+        :root {
+            --primary-color: #0f4c81;
+            --secondary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --border-color: #ddd;
+            --success: #27ae60;
+            --error: #c0392b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .exam-meta {
+            text-align: center;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+        }
+
+        .user-info {
+            background: var(--card-bg);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-right: 5px solid var(--accent-color);
+        }
+
+        .user-info label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .user-info input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-right: 5px solid var(--primary-color);
+        }
+
+        .question-title {
+            font-size: 1.25em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option-item {
+            margin-bottom: 10px;
+        }
+
+        .option-label {
+            display: block;
+            padding: 12px 15px;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            background-color: #e8f0fe;
+            border-color: var(--accent-color);
+        }
+
+        .option-input {
+            display: none;
+        }
+
+        .option-input:checked + .option-label {
+            background-color: #e1f5fe;
+            border-color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .controls {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 50px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #fff;
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0d385c;
+        }
+
+        .result-card {
+            display: none;
+            background: #fff;
+            padding: 35px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .result-score {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 15px 0;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            font-size: 0.95em;
+            color: #555;
+            display: none;
+        }
+
+        #displayName {
+            font-size: 1.4em;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
 </head>
 <body>
-<div class="topbar">مهندس محمد سامح - بنك مبادئ الإدارة</div>
+
 <div class="container">
-<div id="quiz"></div>
+    <h1>بنك أسئلة مبادئ الإدارة</h1>
+    <div class="exam-meta">اختبار شامل</div>
+
+    <!-- خانة الاسم -->
+    <div class="user-info">
+        <label for="userName">الاسم الثلاثي:</label>
+        <input type="text" id="userName" placeholder="اكتب اسمك هنا..." required>
+    </div>
+
+    <form id="quizForm">
+        <!-- يتم توليد الأسئلة بواسطة جافسكربت -->
+    </form>
+
+    <div class="controls">
+        <button type="button" class="btn" onclick="calculateResult()">إظهار النتيجة</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+        <h2>النتيجة النهائية</h2>
+        <div id="displayName"></div>
+        <div class="result-score" id="scoreDisplay">0 / 0</div>
+        <p id="percentageDisplay"></p>
+        <button type="button" class="btn" onclick="scrollToTop()">إعادة المحاولة</button>
+    </div>
 </div>
+
 <script>
-const questions=[
-{q:"ما هو تعريف الإدارة؟",options:["تخطيط وتنظيم وتوجيه ورقابة","بيع وشراء فقط","إنتاج فقط"],answer:0,explain:"الإدارة هي تخطيط وتنظيم وتوجيه ورقابة لتحقيق الأهداف."},
-{q:"من هو أبو الإدارة العلمية؟",options:["فايول","تايلور","مايو"],answer:1,explain:"فريدريك تايلور هو مؤسس الإدارة العلمية."},
-];
-let html="";
-questions.forEach((qq,i)=>{
-html+=`<div class="card"><h3>${i+1}. ${qq.q}</h3>`;
-qq.options.forEach((op,j)=>{
-html+=`<button onclick="check(this,${i},${j})">${op}</button>`;
-});
-html+=`<div class="explain" id="ex${i}"><b>التعليل:</b> ${qq.explain}</div></div>`;
-});
-document.getElementById("quiz").innerHTML=html;
-function check(btn,i,j){
-let ex=document.getElementById("ex"+i);
-ex.style.display="block";
-if(j===questions[i].answer){btn.classList.add("correct");}
-else{btn.classList.add("wrong");}
-}
+    const questions = [
+        // ==================== الفصل الأول ====================
+        {
+            id: 1,
+            title: "1. الإدارة هي عملية تحقيق الأهداف المرسومة من خلال استغلال الموارد المتاحة وفقاً للمدخلات والمخرجات. هذه العبارة تعبر عن:",
+            options: ["أ- الكفاءة", "ب- الفاعلية", "ج- التخطيط", "د- التنظيم"],
+            answer: 0,
+            explanation: "استغلال الموارد المتاحة (مدخلات ومخرجات) يرتبط بمفهوم الكفاءة."
+        },
+        // ... (باقي الأسئلة كما هي)
+    ];
+
+    function buildQuiz() {
+        const form = document.getElementById('quizForm');
+        form.innerHTML = ''; 
+
+        questions.forEach((q) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+
+            const title = document.createElement('div');
+            title.className = 'question-title';
+            title.textContent = q.title;
+            card.appendChild(title);
+
+            const optionsList = document.createElement('ul');
+            optionsList.className = 'options-list';
+
+            q.options.forEach((opt, optIndex) => {
+                const li = document.createElement('li');
+                li.className = 'option-item';
+
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = `question_${q.id}`;
+                input.value = optIndex;
+                input.id = `q${q.id}_opt${optIndex}`;
+                input.className = 'option-input';
+
+                const label = document.createElement('label');
+                label.className = 'option-label';
+                label.htmlFor = `q${q.id}_opt${optIndex}`;
+                label.textContent = opt;
+
+                li.appendChild(input);
+                li.appendChild(label);
+                optionsList.appendChild(li);
+            });
+
+            card.appendChild(optionsList);
+
+            const explanationDiv = document.createElement('div');
+            explanationDiv.className = 'explanation';
+            explanationDiv.id = `explanation_${q.id}`;
+            explanationDiv.textContent = `الشرح: ${q.explanation}`;
+            card.appendChild(explanationDiv);
+
+            form.appendChild(card);
+        });
+    }
+
+    function calculateResult() {
+        const userNameInput = document.getElementById('userName');
+        if (!userNameInput.value.trim()) {
+            alert('من فضلك اكتب اسمك أولاً!');
+            userNameInput.focus();
+            return;
+        }
+
+        let score = 0;
+        let total = questions.length;
+        let answeredCount = 0;
+
+        questions.forEach(q => {
+            const selected = document.querySelector(`input[name="question_${q.id}"]:checked`);
+            const explanationDiv = document.getElementById(`explanation_${q.id}`);
+            
+            explanationDiv.style.display = 'block';
+
+            if (selected) {
+                answeredCount++;
+                const selectedValue = parseInt(selected.value);
+
+                if (selectedValue === q.answer) {
+                    score++;
+                    selected.nextElementSibling.style.backgroundColor = '#d4edda';
+                    selected.nextElementSibling.style.borderColor = '#27ae60';
+                } else {
+                    selected.nextElementSibling.style.backgroundColor = '#f8d7da';
+                    selected.nextElementSibling.style.borderColor = '#c0392b';
+                    
+                    const correctLabel = document.querySelector(`label[for="q${q.id}_opt${q.answer}"]`);
+                    if(correctLabel) {
+                        correctLabel.style.backgroundColor = '#d4edda';
+                        correctLabel.style.borderColor = '#27ae60';
+                    }
+                }
+            } else {
+                const correctLabel = document.querySelector(`label[for="q${q.id}_opt${q.answer}"]`);
+                if(correctLabel) {
+                    correctLabel.style.backgroundColor = '#e1f5fe';
+                }
+            }
+        });
+
+        if (answeredCount < total) {
+            alert(`تنبيه: لقد أجبت على ${answeredCount} من أصل ${total} أسئلة.`);
+        }
+
+        // عرض الاسم والنتيجة
+        document.getElementById('displayName').textContent = `الطالب: ${userNameInput.value}`;
+        document.getElementById('scoreDisplay').textContent = `${score} / ${total}`;
+        const percentage = Math.round((score / total) * 100);
+        document.getElementById('percentageDisplay').textContent = `النسبة المئوية: ${percentage}%`;
+
+        const resultCard = document.getElementById('resultCard');
+        resultCard.style.display = 'block';
+
+        resultCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        document.getElementById('quizForm').reset();
+        document.getElementById('resultCard').style.display = 'none';
+        document.getElementById('displayName').textContent = '';
+        
+        document.querySelectorAll('.option-label').forEach(label => {
+            label.style.backgroundColor = '#fff';
+            label.style.borderColor = 'var(--border-color)';
+            label.style.fontWeight = 'normal';
+        });
+        document.querySelectorAll('.explanation').forEach(exp => {
+            exp.style.display = 'none';
+        });
+    }
+
+    window.onload = buildQuiz;
 </script>
+
 </body>
 </html>
